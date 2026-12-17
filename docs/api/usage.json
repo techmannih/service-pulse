@@ -2153,12 +2153,12 @@
     }
   ],
   "issues": [
-    "2026-10-12/payments-api/ap-south-1 — exact duplicate removed",
-    "2026-10-05/media-resize/us-east-1 — p95_ms unavailable (null)",
-    "2026-10-09/search/ap-southeast-1 — cost_usd unavailable (-130.28)",
-    "2026-10-15/auth-api/ap-south-1 — p95_ms unavailable (null)",
-    "2026-10-19/payments-api/ap-south-1 — excluded conflicting Payments-API row (588035 requests)",
-    "2026-10-19/web-gateway — no observation"
+    "2026-10-05 · media-resize · us-east-1 — daily p95 latency unavailable.",
+    "2026-10-09 · search · ap-southeast-1 — Negative cost (-130.28 USD) excluded from cost totals.",
+    "2026-10-12 · payments-api · ap-south-1 — duplicate counted once.",
+    "2026-10-15 · auth-api · ap-south-1 — daily p95 latency unavailable.",
+    "2026-10-19 · payments-api · ap-south-1 — excluded conflicting Payments-API row (588,035 requests).",
+    "2026-10-19 · web-gateway — no observation. Left as a gap."
   ],
   "dates": [
     "2026-10-01",

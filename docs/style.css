@@ -1,6 +1,24 @@
 * {
   box-sizing: border-box;
 }
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #2875ba;
+  outline-offset: 3px;
+}
+.filters {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#failure,
+#status {
+  margin-top: 20px;
+  color: #943e13;
+}
 body {
   margin: 0;
   background: #f4f6f6;
@@ -42,7 +60,7 @@ strong {
   letter-spacing: -0.6px;
 }
 main {
-  padding: 28px 0 60px;
+  padding: 22px 0 60px;
 }
 h1,
 h2,
@@ -102,7 +120,7 @@ dialog {
   background: white;
   border: 1px solid #dfe6e5;
   border-radius: 15px;
-  padding: 20px 23px;
+  padding: 17px 23px;
   box-shadow: 0 2px 4px #12242304;
 }
 article {
@@ -131,16 +149,43 @@ p,
   min-width: 0;
 }
 #legend {
-  margin: 8px 0 14px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
   gap: 17px;
 }
 #legend span:before {
   content: "";
   display: inline-block;
   width: 16px;
-  height: 3px;
+  border-top: 3px solid #087968;
   margin: 0 6px 3px 0;
-  background: var(--color);
+}
+#legend span:nth-child(2):before {
+  border-top: 3px dashed #bf501b;
+}
+#legend b {
+  color: #162f33;
+}
+#readout,
+#hint {
+  font-size: 12px;
+  color: #52656b;
+}
+#hint {
+  margin-top: 7px;
+}
+#chart[role="slider"] {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#chart:not([role="slider"]) {
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  color: #52656b;
+}
+#chart:not([role="slider"]) + #hint {
+  display: none;
 }
 #chart svg {
   display: block;
@@ -148,16 +193,22 @@ p,
   height: 190px;
   overflow: visible;
 }
-output {
-  position: absolute;
-  top: 14px;
-  right: 10px;
-  background: #152f34;
+.periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  font-size: 13px;
+  color: #d0e8e4;
+}
+.periods div + div {
+  padding-left: 18px;
+  border-left: 1px solid #41716c;
+}
+.periods b {
+  display: block;
+  font-size: 26px;
   color: white;
-  border-radius: 7px;
-  padding: 7px;
-  font-size: 12px;
-  pointer-events: none;
+  letter-spacing: -0.6px;
 }
 aside {
   background: #123f3c;
@@ -166,7 +217,7 @@ aside {
   flex-direction: column;
   align-items: start;
   gap: 12px;
-  padding: 25px;
+  padding: 22px;
 }
 aside small {
   font-weight: 650;
@@ -181,7 +232,7 @@ aside h2 {
 }
 aside p {
   color: #def1ed;
-  font-size: 14px;
+  font-size: 13px;
 }
 aside button {
   margin-top: auto;
@@ -195,14 +246,15 @@ aside button {
 }
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   white-space: nowrap;
   font-size: 13px;
 }
 td,
 th {
   text-align: right;
-  padding: 12px 16px;
+  padding: 9px 16px;
   border-bottom: 1px solid #edf0ef;
 }
 th {
@@ -211,8 +263,9 @@ th {
   font-size: 12px;
   font-weight: 550;
 }
-td:nth-child(-n + 2),
-th:nth-child(-n + 2) {
+th:first-child,
+td:last-child,
+th:last-child {
   text-align: left;
 }
 td:first-child,
@@ -223,18 +276,33 @@ td:last-child,
 th:last-child {
   padding-right: 23px;
 }
-td button {
-  height: auto;
+tbody th {
+  background: white;
+}
+th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+tbody td:nth-child(2) {
+  font-weight: 650;
+}
+tbody td[colspan] {
+  white-space: normal;
+  text-align: left;
+}
+th button {
+  height: 28px;
   border: none;
   padding: 0;
   color: #09685f;
   background: none;
 }
-tbody tr:hover {
+tbody tr:hover,
+tbody tr:hover th {
   background: #f6fbfa;
 }
-.table p,
-#status {
+.table p {
   margin-top: 15px;
 }
 dialog {
@@ -252,7 +320,14 @@ dialog p,
 li {
   margin-top: 15px;
 }
+#search {
+  width: 230px;
+}
 @media (max-width: 850px) {
+  #insight {
+    order: -1;
+  }
+
   .middle {
     grid-template-columns: 1fr;
   }
@@ -282,15 +357,53 @@ li {
     font-size: 11px;
   }
   .filters {
-    gap: 6px;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
-  select {
+  .filters span {
+    display: none;
+  }
+  #reset {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .filters input {
+    width: 100%;
+    padding: 5px;
+  }
+  #legend {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .middle {
+    display: flex;
+    flex-direction: column;
+  }
+  #insight {
+    gap: 8px;
+    padding: 18px;
+  }
+  #insight button {
     width: 100%;
   }
-  input[type="date"] {
-    width: calc(50% - 46px);
-    padding: 3px;
-    font-size: 12px;
+  #insight h2 {
+    font-size: 20px;
+  }
+  th,
+  td {
+    padding: 8px 12px;
+  }
+  th:first-child {
+    border-right: 1px solid #dfe6e5;
+    padding-left: 14px;
+  }
+  .periods b {
+    font-size: 22px;
+  }
+  #hint {
+    font-size: 11px;
   }
   .plot {
     padding: 15px;
