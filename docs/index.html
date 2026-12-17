@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Service Pulse · Operations</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#11695e" />
+            <path
+              d="M4 17h6l4-10 5 18 3-8h6"
+              fill="none"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            /></svg
+          >Service Pulse</strong
+        ><button id="quality">Data notes</button>
+      </nav>
+    </header>
+    <main>
+      <div class="toolbar">
+        <h1>Operations overview</h1>
+        <div class="filters">
+          <select id="service" aria-label="Service">
+            <option value="">All services</option>
+          </select>
+          <input type="date" aria-label="From" id="from" />–<input
+            type="date"
+            aria-label="Through"
+            id="to"
+          />
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <p id="status" role="status">Loading observations…</p>
+      <div id="dashboard" hidden>
+        <section id="cards"></section>
+        <div class="middle">
+          <section class="plot">
+            <h2>Daily error rate</h2>
+            <div id="legend"></div>
+            <div id="chart"></div>
+            <output hidden></output>
+          </section>
+          <aside id="insight"></aside>
+        </div>
+        <section class="table">
+          <div class="toolbar">
+            <h2>Service breakdown</h2>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search table…"
+              aria-label="Search table by service or region"
+            />
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Region</th>
+                  <th>Days</th>
+                  <th>Requests</th>
+                  <th>Errors</th>
+                  <th>Error rate</th>
+                  <th>Peak daily p95</th>
+                  <th>Known cost</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p>
+            Sorted by error rate. Select a service to inspect it. * Partial cost
+            coverage.
+          </p>
+        </section>
+      </div>
+    </main>
+    <dialog>
+      <form method="dialog"><button>Close</button></form>
+      <h2>Data notes · full dataset</h2>
+      <p>
+        Rates use total errors divided by total requests. Missing observations
+        are left blank. Peak daily p95 is the highest reported daily value.
+      </p>
+      <ul></ul>
+    </dialog>
+  </body>
+</html>
