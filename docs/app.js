@@ -1,5 +1,5 @@
-import { report, comparisonDates } from "./metrics.js";
-import { showChart, pct, shortDate } from "./chart.js";
+import { report, comparisonDates } from "./metrics.js?v=2";
+import { showChart, pct, shortDate } from "./chart.js?v=2";
 
 const $ = (selector) => document.querySelector(selector);
 const service = $("#service"),
@@ -211,7 +211,7 @@ function table() {
 }
 
 async function start() {
-  const response = await fetch("./api/usage.json");
+  const response = await fetch("./api/usage.json", { cache: "no-cache" });
   if (!response.ok) throw Error(response.status);
   data = await response.json();
   if (!data.dates.length || !data.services.length)

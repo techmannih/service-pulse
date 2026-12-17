@@ -87,3 +87,24 @@ test("API accepts inclusive dates and rejects reversed ranges", async () => {
     400,
   );
 });
+
+test("the HTML points to loadable, versioned scripts and styles", async () => {
+  const html = await (await fetch(origin)).text();
+  const assets = [
+    ...html.matchAll(/(?:href|src)="([^"]+\.(?:js|css)\?v=[^"]+)"/g),
+  ];
+  assert.equal(assets.length, 2);
+  for (const [, path] of assets) {
+    const asset = await fetch(new URL(path, origin));
+    assert.equal(asset.status, 200);
+    if (!path.includes(".js?")) continue;
+    const script = await asset.text();
+    const imports = [...script.matchAll(/from "(.+?\.js\?v=[^"]+)"/g)];
+    assert.equal(imports.length, 2);
+    for (const [, modulePath] of imports) {
+      const module = await fetch(new URL(modulePath, asset.url));
+      assert.equal(module.status, 200);
+      assert.match(module.headers.get("content-type"), /javascript/);
+    }
+  }
+});
